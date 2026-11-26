@@ -13472,6 +13472,254 @@ CHANGES.unshift({v:17,d:'2026-11-20',t:'رجعت أقوال الإمام علي 
 ]});
 </script>
 
+<style>
+.sc-h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:.2rem 0 .6rem;font-family:var(--f-display)}
+.scv{display:grid;gap:.8rem}.sc-load{padding:2rem;text-align:center;color:var(--dim)}
+.sc-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:1rem 1.1rem;display:grid;gap:.45rem}
+.sc-card h2{margin:0;font-size:1.15rem}.sc-dim{color:var(--dim)}.sc-err{border-color:var(--bad)}
+.sc-in{font:inherit;color:var(--fg);background:var(--surface2,rgba(0,0,0,.25));border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;width:100%;min-width:0;box-sizing:border-box}
+.sc-in:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sc-mono,.sc-code{font-family:var(--f-mono,ui-monospace,monospace);letter-spacing:.12em}
+.sc-code{font-size:clamp(2rem,7vw,3rem);font-weight:800;color:var(--accent);margin:.2rem 0 .5rem}
+.sc-row2{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center}.sc-row2>.btn{white-space:nowrap}
+.sc-me{grid-template-columns:1fr auto;align-items:center}.sc-me b{display:block;font-size:1.1rem}
+.sc-codebox{grid-template-columns:minmax(0,1fr) auto;align-items:center}.sc-qr svg{width:180px;height:180px;background:#fff;border-radius:12px;padding:6px}
+.sc-list,.sc-mem,.sc-qlist{display:grid;gap:.5rem}
+.sc-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;align-items:center}.sc-task.off{opacity:.6}.sc-acts{display:flex;gap:.3rem}
+.btn.sm{padding:.35rem .6rem;font-size:.85rem;min-height:0}.sc-del{color:var(--bad)}
+.sc-ch{background:linear-gradient(135deg,#ffb84d,#ff6a3d)!important}
+.sc-mrow{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;background:var(--surface)}
+.sc-danger{border-color:rgba(255,90,90,.35)}
+.sc-lb{font-size:.85rem;color:var(--dim);margin-top:.3rem}
+.sc-chips{display:flex;flex-wrap:wrap;gap:.4rem}.sc-chip{display:flex;gap:.35rem;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;cursor:pointer}.sc-chip small{color:var(--dim);display:none}
+.sc-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}
+.sc-opt{display:grid;grid-template-columns:auto 1fr;gap:.5rem;align-items:center}
+.sc-qp{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.5rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;background:var(--surface)}.sc-qp small{display:block}
+.sc-n{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:rgba(124,200,255,.14);font-weight:700;font-size:.85rem;flex:none}
+.sc-bar{position:sticky;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;padding:.6rem;border-radius:16px;background:var(--bg2,var(--surface));border:1px solid var(--line);z-index:5}
+.sc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.5rem}.sc-stats>div{border:1px solid var(--line);border-radius:14px;padding:.7rem;text-align:center;background:var(--surface)}.sc-stats b{display:block;font-size:1.35rem}.sc-stats small{color:var(--dim)}
+.sc-tw{overflow-x:auto}.sc-tbl{width:100%;border-collapse:collapse;font-size:.92rem}.sc-tbl th,.sc-tbl td{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}.sc-tbl th{color:var(--dim);font-weight:600}.sc-not td{color:var(--dim)}
+.sc-ok{color:var(--ok)}.sc-bad{color:var(--bad)}
+.sc-newcode{border:1px dashed var(--accent);border-radius:14px;padding:.8rem;display:grid;gap:.3rem;margin-top:.5rem}
+.sc-peek{padding:.45rem .7rem;border-radius:10px;background:rgba(62,207,142,.12);color:var(--ok)}.sc-peek.bad{background:rgba(255,90,90,.1);color:var(--bad)}
+.sc-tk{gap:.6rem}.sc-tkh{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.6rem;align-items:center}.sc-tkh small{display:block}.sc-ic{font-size:1.6rem}.sc-done{color:var(--ok);font-weight:800}
+.sc-lead{display:grid;gap:.25rem}.sc-lead>div{display:grid;grid-template-columns:2rem 1fr auto auto;gap:.5rem;align-items:center;padding:.3rem .5rem;border-radius:10px}.sc-lead>div.me{background:rgba(124,200,255,.12)}.sc-lead small{color:var(--dim)}
+.sc-sticky{position:sticky;top:calc(3.6rem + env(safe-area-inset-top,0px));z-index:5;display:flex;justify-content:space-between;padding:.55rem .9rem;border-radius:14px;background:var(--bg2,var(--surface));border:1px solid var(--line);font-weight:700}
+.sc-tim.low{color:var(--bad);animation:scBl 1s infinite}@keyframes scBl{50%{opacity:.4}}
+.sc-qs{display:grid;gap:.7rem}.sc-q{border:1px solid var(--line);border-radius:16px;padding:.8rem;background:var(--surface);display:grid;gap:.55rem}.sc-q.good{border-color:rgba(62,207,142,.5)}.sc-q.badq{border-color:rgba(255,90,90,.45)}
+.sc-qt{display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;line-height:1.7}
+.sc-os{display:grid;gap:.4rem}.sc-o{font:inherit;color:var(--fg);text-align:start;padding:.6rem .8rem;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;min-height:2.8rem}
+.sc-o.on{border-color:var(--accent);background:rgba(59,140,255,.16);font-weight:700}.sc-o.right{border-color:var(--ok);background:rgba(62,207,142,.14)}.sc-o.wrong{border-color:var(--bad);background:rgba(255,90,90,.12);text-decoration:line-through}
+.sc-ban{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:.7rem;align-items:center;border:1px solid var(--line);border-radius:18px;padding:.8rem 1rem;margin-bottom:.8rem;background:linear-gradient(135deg,rgba(59,140,255,.14),rgba(62,197,224,.08))}.sc-ban small{display:block;color:var(--dim)}.sc-bi{font-size:1.8rem}
+@media(max-width:560px){.sc-row2,.sc-codebox{grid-template-columns:1fr}.sc-task{grid-template-columns:1fr}.sc-acts{justify-content:flex-end}}
+</style>
+<script>
+'use strict';
+/* ===== v18: لوحة المدرسة + الصفوف — the teacher logs in with a code, creates classes, publishes tests and challenges;
+   students join with the class code. Online only (Supabase RPC); every table is locked and reached only through functions. ===== */
+const SB={u:'https://qheiqyvkjfetgjntlndi.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoZWlxeXZramZldGdqbnRsbmRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMTI2MTYsImV4cCI6MjExMDU4ODYxNn0.kNsi9F_uEuR41Z84RI5q-CCFKBiP_UUZk-5W2wiJdNE'};
+const SCERR={bad_code:'الكود غلط، تأكد منه',bad_token:'انفصلت من هذا الصف (يمكن المدرّس شالك). انضم مرة ثانية بالكود',no_class:'ماكو صف بهذا الكود، تأكد من الحروف',closed:'المدرّس سدّ هذا الاختبار',already_done:'سويت هذا الاختبار قبل، الاختبار مرة وحدة بس',not_admin:'هذي للإدارة بس',class_full:'الصف ممتلئ',too_many:'وصلت الحد المسموح',bad_questions:'لازم سؤال واحد على الأقل (أقصى شي 60)',not_found:'ما لگيته، يمكن انحذف',self:'ما تگدر تحذف حسابك',bad_answers:'صار خلل بالأجوبة، حدّث الصفحة وعيد'};
+async function rpc(fn,args){let r;const h={'Content-Type':'application/json',apikey:SB.k};if(!/^sb_/.test(SB.k))h.Authorization='Bearer '+SB.k;
+ try{r=await fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args||{})})}catch(e){throw new Error('📴 ماكو إنترنت — الصفوف تحتاج نت')}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=(j&&(j.message||j.hint||j.details))||'';const k=Object.keys(SCERR).find(x=>m.indexOf(x)>=0);throw new Error(k?SCERR[k]:'صار خطأ بالسيرفر، جرّب بعد شوية')}
+ return j}
+const SCK='dfbook.school';
+const tSess=()=>{try{return JSON.parse(localStorage.getItem(SCK)||'null')}catch(e){return null}};
+const tSet=v=>{try{v?localStorage.setItem(SCK,JSON.stringify(v)):localStorage.removeItem(SCK)}catch(e){}};
+if(!Array.isArray(ST.sch))ST.sch=[];
+const scBox=(inner)=>`<div id="scv" class="scv">${inner||'<div class="sc-load">⏳ يحمّل…</div>'}</div>`;
+const scPut=h=>{const v=$('#scv');if(v)v.innerHTML=h};
+const scFail=e=>scPut(`<div class="sc-card sc-err">⚠️ ${esc(e.message||e)}<div class="row" style="margin-top:.6rem;gap:.4rem"><button class="btn" onclick="render()">🔄 جرّب مرة ثانية</button></div></div>`);
+const scDate=t=>{try{return new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short'})}catch(e){return''}};
+const scTime=s=>{s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+const scPct=(a,b)=>b?Math.round(100*a/b):0;
+async function scCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'انسخ ✓')}catch(e){const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast(msg||'انسخ ✓')}catch(_){toast('ما گدرت أنسخ، انسخه يدوي')}i.remove()}}
+const scLink=c=>location.origin+location.pathname+'#cj-'+c;
+function scQR(txt){try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag(5,8)}catch(e){return''}}
+const scBusy=(b,on)=>{if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent='⏳ لحظة…'}else if(b.dataset.t)b.textContent=b.dataset.t};
+
+/* ---------------- teacher: login + classes ---------------- */
+route('sch',()=>{after(scHome);return{html:`<div class="eyebrow">إعدادية العباس المهنية · قسم الأمن السيبراني</div><h1 class="sc-h1">🏫 لوحة المدرسة</h1>${scBox()}`,crumbs:[['tab-teach','المدرس'],['sch','لوحة المدرسة']]}});
+async function scHome(){const s=tSess();
+ if(!s){scPut(`<div class="sc-card"><h2>🔐 دخول المدرّس</h2><p class="sc-dim">اكتب الكود اللي استلمته من إدارة المنصة. الكود يبقى محفوظ على هذا الجهاز بس.</p>
+  <input id="scCode" class="sc-in" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20">
+  <div class="row" style="gap:.5rem;margin-top:.7rem"><button class="btn pri" id="scLogin">دخول</button><button class="btn" data-go="mycls">أنا طالب ← انضم لصف</button></div></div>`);
+  const go1=async()=>{const b=$('#scLogin'),c=$('#scCode').value.trim().toUpperCase();if(c.length<6){toast('اكتب الكود كامل');return}scBusy(b,true);
+   try{const r=await rpc('sc_t_login',{p_code:c});tSet({code:c,name:r.name,admin:!!r.admin});toast('هلا أستاذ '+r.name);scHome()}catch(e){toast(e.message);scBusy(b,false)}};
+  $('#scLogin').onclick=go1;$('#scCode').onkeydown=e=>{if(e.key==='Enter')go1()};return}
+ scPut('<div class="sc-load">⏳ يحمّل صفوفك…</div>');
+ let L;try{L=await rpc('sc_t_classes',{p_code:s.code})}catch(e){if(/الكود غلط/.test(e.message)){tSet(null);toast('الكود تغيّر، سجّل دخول مرة ثانية');scHome();return}scFail(e);return}
+ scPut(`<div class="sc-card sc-me"><div><small class="sc-dim">مسجّل دخول</small><b>👨‍🏫 ${esc(s.name)}</b></div><div class="row" style="gap:.4rem;flex-wrap:wrap">${s.admin?'<button class="btn" data-go="sch-admin">👥 إدارة المدرّسين</button>':''}<button class="btn" id="scOut">خروج</button></div></div>
+ <div class="sc-card"><h2>➕ صف جديد</h2><div class="sc-row2"><input id="scCn" class="sc-in" maxlength="80" placeholder="اسم الصف، مثلاً: السادس أمن سيبراني — شعبة أ"><button class="btn pri" id="scMk">إنشاء الصف</button></div>
+ <p class="sc-dim" style="margin:.5rem 0 0">كل صف ياخذ كود من 6 حروف. تنطي الكود للطلاب، يدخلونه من «🏫 صفّي» وينضمون.</p></div>
+ <div class="dsec"><h2>📚 صفوفك (${L.length})</h2></div>
+ ${L.length?`<div class="sc-list">${L.map(c=>`<button class="hubrow" data-go="sch-c-${c.id}"><span class="ic">🏫</span><span><b>${esc(c.name)}</b><small>الكود <bdi dir="ltr" class="sc-mono">${esc(c.code)}</bdi> · ${c.members} طالب · ${c.tasks} اختبار وتحدي</small></span><span class="ch">‹</span></button>`).join('')}</div>`:'<div class="empty">ما عندك صفوف بعد. سوّ أول صف من فوق.</div>'}`);
+ $('#scOut').onclick=()=>{tSet(null);toast('سجّلت خروج');scHome()};
+ const mk=async()=>{const n=$('#scCn').value.trim();if(!n){toast('اكتب اسم الصف');return}const b=$('#scMk');scBusy(b,true);try{const c=await rpc('sc_t_class_create',{p_code:s.code,p_name:n});toast('انسوى الصف — الكود '+c.code);go('sch-c-'+c.id)}catch(e){toast(e.message);scBusy(b,false)}};
+ $('#scMk').onclick=mk;$('#scCn').onkeydown=e=>{if(e.key==='Enter')mk()}}
+
+/* ---------------- teacher: one class ---------------- */
+route('sch-c-([0-9a-f-]{36})',id=>{after(()=>scClass(id));return{html:scBox(),crumbs:[['tab-teach','المدرس'],['sch','لوحة المدرسة'],['sch-c-'+id,'الصف']]}});
+async function scClass(id){const s=tSess();if(!s){go('sch');return}
+ let C;try{C=await rpc('sc_t_class',{p_code:s.code,p_class:id})}catch(e){scFail(e);return}
+ const link=scLink(C.code);
+ scPut(`<div class="eyebrow">صف</div><h1 class="sc-h1">🏫 ${esc(C.name)}</h1>
+ <div class="sc-card sc-codebox"><div style="min-width:0"><small class="sc-dim">كود الصف — نطيه للطلاب</small><div class="sc-code" dir="ltr">${esc(C.code)}</div>
+  <div class="row" style="gap:.4rem;flex-wrap:wrap"><button class="btn" id="scCp">📋 انسخ الكود</button><button class="btn" id="scCl">🔗 انسخ رابط الانضمام</button><button class="btn" id="scQr">▦ QR للسبورة</button></div>
+  <p class="sc-dim" style="margin:.5rem 0 0">الطالب يفتح المنصة ← «🏫 صفّي» ← يكتب الكود واسمه. أو يمسح الـ QR.</p></div><div id="scQrB" class="sc-qr" hidden>${scQR(link)}</div></div>
+ <div class="sc-row2" style="margin:.2rem 0 .6rem"><button class="btn pri" data-go="sch-new-${C.id}-test">📝 اختبار جديد</button><button class="btn pri sc-ch" data-go="sch-new-${C.id}-challenge">⚡ تحدي جديد</button></div>
+ <div class="dsec"><h2>📝 الاختبارات والتحديات (${C.tasks.length})</h2></div>
+ ${C.tasks.length?`<div class="sc-list">${C.tasks.map(k=>`<div class="sc-task ${k.open?'':'off'}"><button class="hubrow" data-go="sch-k-${k.id}"><span class="ic">${k.kind==='test'?'📝':'⚡'}</span><span><b>${esc(k.title)}</b><small>${k.kind==='test'?'اختبار':'تحدي'} · ${k.n} سؤال${+k.time?' · '+k.time+' دقيقة':''} · سوّاه ${k.done} من ${C.members.length}${k.avg!=null?' · المعدل '+k.avg+'%':''}${k.open?'':' · 🔒 مسدود'}</small></span><span class="ch">‹</span></button>
+  <div class="sc-acts"><button class="btn sm" data-tg="${k.id}" data-op="${k.open?0:1}">${k.open?'🔒 سدّه':'🔓 افتحه'}</button><button class="btn sm sc-del" data-dk="${k.id}">🗑️</button></div></div>`).join('')}</div>`:'<div class="empty">ما نشرت شي بعد. سوّ اختبار أو تحدي من الأزرار فوق.</div>'}
+ <div class="dsec"><h2>👥 الطلاب (${C.members.length})</h2></div>
+ ${C.members.length?`<div class="sc-mem">${C.members.map(m=>`<div class="sc-mrow"><span>🎓 <b>${esc(m.name)}</b><small class="sc-dim"> · انضم ${scDate(m.joined)}</small></span><button class="btn sm sc-del" data-dm="${m.id}" title="شيله من الصف">✕</button></div>`).join('')}</div>`:'<div class="empty">ما انضم أحد بعد. نطي الطلاب الكود.</div>'}
+ <div class="sc-card sc-danger"><b>منطقة الخطر</b><p class="sc-dim" style="margin:.3rem 0 .6rem">حذف الصف يمسح طلابه واختباراته ونتائجه نهائياً.</p><button class="btn sc-del" id="scDelC">🗑️ احذف الصف</button></div>`);
+ $('#scCp').onclick=()=>scCopy(C.code,'انسخ كود الصف');$('#scCl').onclick=()=>scCopy(link,'انسخ رابط الانضمام');$('#scQr').onclick=()=>{const q=$('#scQrB');q.hidden=!q.hidden};
+ $$('[data-tg]').forEach(b=>b.onclick=async()=>{scBusy(b,true);try{await rpc('sc_t_task_set',{p_code:s.code,p_task:b.dataset.tg,p_open:b.dataset.op==='1'});scClass(id)}catch(e){toast(e.message);scBusy(b,false)}});
+ const twice=(b,msg)=>{if(b.dataset.sure)return true;b.dataset.sure=1;const t=b.textContent;b.textContent=msg;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},3500);return false};
+ $$('[data-dk]').forEach(b=>b.onclick=async()=>{if(!twice(b,'اضغط مرة ثانية للحذف'))return;try{await rpc('sc_t_task_delete',{p_code:s.code,p_task:b.dataset.dk});toast('انحذف');scClass(id)}catch(e){toast(e.message)}});
+ $$('[data-dm]').forEach(b=>b.onclick=async()=>{if(!twice(b,'متأكد؟'))return;try{await rpc('sc_t_member_remove',{p_code:s.code,p_member:b.dataset.dm});toast('انشال من الصف');scClass(id)}catch(e){toast(e.message)}});
+ $('#scDelC').onclick=async e=>{const b=e.currentTarget;if(!twice(b,'اضغط مرة ثانية — الحذف نهائي'))return;try{await rpc('sc_t_class_delete',{p_code:s.code,p_class:id});toast('انحذف الصف');go('sch')}catch(err){toast(err.message)}}}
+
+/* ---------------- teacher: build a test / challenge ---------------- */
+const scShuf=q=>{if(q.t==='tf'||!Array.isArray(q.o))return{...q};const idx=shuffle(q.o.map((_,i)=>i));return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}};
+const scClean=q=>({t:q.t||'mc',q:String(q.q).slice(0,600),o:q.o.map(x=>String(x).slice(0,300)),a:q.a,p:q.p==null?'':String(q.p),why:q.why?String(q.why).slice(0,600):'',ch:q.ch||0});
+route('sch-new-([0-9a-f-]{36})-(test|challenge)',(id,kind)=>{after(()=>scBuild(id,kind));return{html:scBox(''),crumbs:[['sch','لوحة المدرسة'],['sch-c-'+id,'الصف'],['sch-new-'+id+'-'+kind,kind==='test'?'اختبار جديد':'تحدي جديد']]}});
+function scBuild(id,kind){const s=tSess();if(!s){go('sch');return}
+ const isT=kind==='test';const chs=readyN();const B={draft:[],own:[]};
+ scPut(`<div class="eyebrow">${isT?'اختبار — مرة وحدة لكل طالب، والنتيجة توصلك':'تحدي — محاولات مفتوحة، ولوحة صدارة للصف'}</div><h1 class="sc-h1">${isT?'📝 اختبار جديد':'⚡ تحدي جديد'}</h1>
+ <div class="sc-card"><label class="sc-lb">العنوان</label><input id="bT" class="sc-in" maxlength="120" value="${isT?'اختبار الفصل الأول':'تحدي السرعة'}">
+ <label class="sc-lb">من أي فصول؟</label><div class="sc-chips">${chs.map(c=>`<label class="sc-chip"><input type="checkbox" value="${c}" checked> الفصل ${c}<small>${esc(BOOK.ch[c].t)}</small></label>`).join('')}</div>
+ <div class="sc-grid3"><div><label class="sc-lb">عدد الأسئلة من الكتاب</label><select id="bN" class="sc-in">${[0,5,10,15,20,25,30,40].map(n=>`<option value="${n}" ${n===(isT?20:10)?'selected':''}>${n||'بدون (أسئلتي بس)'}</option>`).join('')}</select></div>
+ <div><label class="sc-lb">نوع الأسئلة</label><select id="bK" class="sc-in"><option value="all">الكل</option><option value="mc">اختيار من متعدد</option><option value="tf">صح وخطأ</option></select></div>
+ <div><label class="sc-lb">الوقت</label><select id="bM" class="sc-in">${[0,3,5,10,15,20,30,45,60,90].map(n=>`<option value="${n}" ${n===(isT?30:5)?'selected':''}>${n?n+' دقيقة':'بلا وقت'}</option>`).join('')}</select></div></div>
+ <div class="row" style="gap:.4rem;margin-top:.7rem;flex-wrap:wrap"><button class="btn" id="bDraw">🎲 اسحب الأسئلة</button><button class="btn" id="bAdd">✍️ أضيف سؤال من عندي</button></div></div>
+ <div id="bOwnF"></div><div class="dsec"><h2 id="bCount">الأسئلة (0)</h2></div><div id="bList" class="sc-qlist"></div>
+ <div class="sc-bar"><button class="btn pri" id="bPub">🚀 انشره للصف</button><button class="btn" data-go="sch-c-${id}">رجوع</button></div>`);
+ const paint=()=>{const all=[...B.own,...B.draft];$('#bCount').textContent='الأسئلة ('+all.length+')';
+  $('#bList').innerHTML=all.length?all.map((q,i)=>`<div class="sc-qp"><span class="sc-n">${i+1}</span><div style="min-width:0"><b>${esc(q.q)}</b><small class="sc-dim">${q.own?'✍️ سؤالك':'الفصل '+q.ch+(q.p?' · ص'+esc(q.p):'')} · ${q.t==='tf'?'صح/خطأ':'اختيار'} · الجواب: ${esc(q.o[q.a])}</small></div><button class="btn sm sc-del" data-rm="${i}" title="شيله">✕</button></div>`).join(''):'<div class="empty">اضغط «اسحب الأسئلة» أو أضيف أسئلتك.</div>';
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rm;if(i<B.own.length)B.own.splice(i,1);else B.draft.splice(i-B.own.length,1);paint()})};
+ const draw=()=>{const sel=$$('.sc-chips input:checked').map(x=>+x.value),n=+$('#bN').value,k=$('#bK').value;
+  let pool=allQ().filter(q=>sel.includes(q.ch)&&(k==='all'||q.t===k)&&Array.isArray(q.o)&&q.o.length>1);
+  if(n&&!pool.length){toast('ماكو أسئلة بهذا الاختيار');B.draft=[];paint();return}
+  B.draft=shuffle(pool).slice(0,n).map(q=>({...scShuf(q),ch:q.ch}));paint();if(n&&pool.length<n)toast('الموجود '+pool.length+' سؤال بس')};
+ $('#bDraw').onclick=draw;
+ $('#bAdd').onclick=()=>{const f=$('#bOwnF');if(f.innerHTML){f.innerHTML='';return}
+  f.innerHTML=`<div class="sc-card"><h2>✍️ سؤال من عندك</h2><textarea id="oQ" class="sc-in" rows="2" maxlength="600" placeholder="نص السؤال"></textarea>
+  <label class="sc-lb">الخيارات (علّم الصحيح)</label>${[0,1,2,3].map(i=>`<label class="sc-opt"><input type="radio" name="oA" value="${i}" ${i?'':'checked'}><input class="sc-in" id="oO${i}" maxlength="300" placeholder="الخيار ${i+1}${i>1?' (اختياري)':''}"></label>`).join('')}
+  <label class="sc-lb">شرح الجواب (اختياري)</label><input id="oW" class="sc-in" maxlength="600">
+  <div class="row" style="gap:.4rem;margin-top:.6rem"><button class="btn pri" id="oOk">أضيفه</button><button class="btn" id="oTF">سؤال صح/خطأ بدله</button></div></div>`;
+  $('#oTF').onclick=()=>{$('#oO0').value='صح';$('#oO1').value='خطأ';$('#oO2').value='';$('#oO3').value=''};
+  $('#oOk').onclick=()=>{const q=$('#oQ').value.trim();const raw=[0,1,2,3].map(i=>$('#oO'+i).value.trim());const ai=+(($$('[name=oA]').find(r=>r.checked)||{}).value||0);
+   if(!q){toast('اكتب السؤال');return}if(!raw[ai]){toast('الخيار الصحيح فارغ');return}
+   const o=[],map={};raw.forEach((x,i)=>{if(x){map[i]=o.length;o.push(x)}});if(o.length<2){toast('لازم خيارين على الأقل');return}
+   const tf=o.length===2&&o[0]==='صح'&&o[1]==='خطأ';
+   B.own.push({...(tf?{t:'tf',q,o,a:map[ai]}:scShuf({t:'mc',q,o,a:map[ai]})),why:$('#oW').value.trim(),p:'',own:1});$('#bOwnF').innerHTML='';paint();toast('انضاف السؤال')}};
+ draw();
+ $('#bPub').onclick=async()=>{const all=[...B.own,...B.draft];const t=$('#bT').value.trim();if(!t){toast('اكتب عنوان');return}if(!all.length){toast('ماكو أسئلة');return}if(all.length>60){toast('أقصى شي 60 سؤال');return}
+  const b=$('#bPub');scBusy(b,true);
+  try{await rpc('sc_t_task_create',{p_code:s.code,p_class:id,p_kind:kind,p_title:t,p_payload:{time:+$('#bM').value,qs:all.map(scClean)}});toast(isT?'انشر الاختبار للصف ✓':'انشر التحدي للصف ✓');go('sch-c-'+id)}catch(e){toast(e.message);scBusy(b,false)}}}
+
+/* ---------------- teacher: results ---------------- */
+route('sch-k-([0-9a-f-]{36})',id=>{after(()=>scRes(id));return{html:scBox(),crumbs:[['sch','لوحة المدرسة'],['sch-k-'+id,'النتائج']]}});
+async function scRes(id){const s=tSess();if(!s){go('sch');return}
+ let R;try{R=await rpc('sc_t_results',{p_code:s.code,p_task:id})}catch(e){scFail(e);return}
+ const K=R.task,qs=(K.payload&&K.payload.qs)||[],rows=R.rows||[];const done=rows.filter(r=>r.best);
+ const sorted=done.slice().sort((a,b)=>b.best.score-a.best.score||a.best.secs-b.best.secs);
+ const avg=done.length?Math.round(done.reduce((s,r)=>s+scPct(r.best.score,r.best.total),0)/done.length):0;
+ const qstat=qs.map((q,i)=>{let ok=0;done.forEach(r=>{const a=r.best.answers||[];if(a[i]===q.a)ok++});return{i,q,ok,pc:scPct(ok,done.length)}});
+ const weak=qstat.slice().sort((a,b)=>a.pc-b.pc).slice(0,5);
+ scPut(`<div class="eyebrow">${K.kind==='test'?'📝 اختبار':'⚡ تحدي'}${K.open?'':' · 🔒 مسدود'}</div><h1 class="sc-h1">${esc(K.title)}</h1>
+ <div class="sc-stats"><div><b>${done.length}/${rows.length}</b><small>سوّوه</small></div><div><b>${avg}%</b><small>المعدل</small></div><div><b>${qs.length}</b><small>سؤال</small></div><div><b>${sorted[0]?esc(sorted[0].name):'—'}</b><small>الأعلى</small></div></div>
+ <div class="dsec"><h2>🏅 النتائج</h2><button class="btn sm" id="scCsv">📋 انسخ كجدول</button></div>
+ <div class="sc-tw"><table class="sc-tbl"><thead><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>%</th><th>الوقت</th>${K.kind==='challenge'?'<th>محاولات</th>':''}<th>التاريخ</th></tr></thead><tbody>
+ ${sorted.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td><bdi dir="ltr">${r.best.score}/${r.best.total}</bdi></td><td class="${scPct(r.best.score,r.best.total)>=50?'sc-ok':'sc-bad'}">${scPct(r.best.score,r.best.total)}%</td><td>${scTime(r.best.secs)}</td>${K.kind==='challenge'?`<td>${r.tries}</td>`:''}<td>${scDate(r.best.at)}</td></tr>`).join('')}
+ ${rows.filter(r=>!r.best).map(r=>`<tr class="sc-not"><td>—</td><td>${esc(r.name)}</td><td colspan="${K.kind==='challenge'?5:4}">ما سوّاه بعد</td></tr>`).join('')}</tbody></table></div>
+ ${done.length?`<div class="dsec"><h2>🎯 أصعب الأسئلة على الصف</h2></div><div class="sc-qlist">${weak.map(w=>`<div class="sc-qp"><span class="sc-n">${w.i+1}</span><div style="min-width:0"><b>${esc(w.q.q)}</b><small class="sc-dim">جاوبه صح ${w.ok} من ${done.length} (${w.pc}%) · الجواب: ${esc(w.q.o[w.q.a])}${w.q.p?' · ص'+esc(w.q.p):''}</small></div></div>`).join('')}</div>`:''}`);
+ $('#scCsv').onclick=()=>scCopy(['الطالب\tالدرجة\tمن\tالنسبة\tالوقت'].concat(sorted.map(r=>[r.name,r.best.score,r.best.total,scPct(r.best.score,r.best.total)+'%',scTime(r.best.secs)].join('\t'))).concat(rows.filter(r=>!r.best).map(r=>r.name+'\t—')).join('\n'),'انسخ الجدول — الصقه بـ Excel')}
+
+/* ---------------- school admin: teachers + codes ---------------- */
+route('sch-admin',()=>{after(scAdmin);return{html:`<div class="eyebrow">لوحة المدرسة</div><h1 class="sc-h1">👥 إدارة المدرّسين</h1>${scBox()}`,crumbs:[['sch','لوحة المدرسة'],['sch-admin','المدرّسين']]}});
+async function scAdmin(){const s=tSess();if(!s||!s.admin){go('sch');return}
+ let T;try{T=await rpc('sc_a_teachers',{p_code:s.code})}catch(e){scFail(e);return}
+ scPut(`<div class="sc-card"><h2>➕ مدرّس جديد</h2><div class="sc-row2"><input id="aN" class="sc-in" maxlength="80" placeholder="اسم المدرّس"><button class="btn pri" id="aAdd">سوّ له كود</button></div><div id="aOut"></div></div>
+ <div class="dsec"><h2>المدرّسين (${T.length})</h2></div><div class="sc-mem">${T.map(t=>`<div class="sc-mrow"><span>${t.admin?'⭐':'👨‍🏫'} <b>${esc(t.name)}</b><small class="sc-dim"> · ${t.classes} صف${t.admin?' · إدارة':''}</small></span><span class="row" style="gap:.3rem"><button class="btn sm" data-rs="${t.id}" data-nm="${esc(t.name)}">🔑 كود جديد</button>${t.admin?'':`<button class="btn sm sc-del" data-dt="${t.id}">✕</button>`}</span></div>`).join('')}</div>
+ <p class="sc-dim">الكود ينعرض مرة وحدة بس. إذا ضاع، سوّ كود جديد (القديم يبطل).</p>`);
+ const show=(n,c)=>{$('#aOut').innerHTML=`<div class="sc-newcode"><small>كود ${esc(n)} — انسخه ونطيه إله هسه:</small><div class="sc-code" dir="ltr">${esc(c)}</div><button class="btn" id="aCp">📋 انسخ</button></div>`;$('#aCp').onclick=()=>scCopy(c,'انسخ الكود')};
+ $('#aAdd').onclick=async()=>{const n=$('#aN').value.trim();if(n.length<2){toast('اكتب الاسم');return}const b=$('#aAdd');scBusy(b,true);try{const r=await rpc('sc_a_teacher_add',{p_code:s.code,p_name:n});await scAdmin();show(r.name,r.code)}catch(e){toast(e.message);scBusy(b,false)}};
+ $$('[data-rs]').forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ القديم يبطل';return}try{const r=await rpc('sc_a_teacher_reset',{p_code:s.code,p_teacher:b.dataset.rs});await scAdmin();show(b.dataset.nm,r.code)}catch(e){if(/الكود غلط/.test(e.message)){tSet(null);go('sch')}toast(e.message)}});
+ $$('[data-dt]').forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='احذف؟';return}try{await rpc('sc_a_teacher_delete',{p_code:s.code,p_teacher:b.dataset.dt});toast('انحذف');scAdmin()}catch(e){toast(e.message)}})}
+
+/* ---------------- student: my classes + join ---------------- */
+route('mycls',()=>{after(scMine);return{html:`<div class="eyebrow">صفوفي</div><h1 class="sc-h1">🏫 صفّي</h1>${scBox('')}`,crumbs:[['mycls','صفّي']]}});
+route('cj-([A-Za-z0-9]{4,10})',c=>{after(()=>{ST.scPending=c.toUpperCase();save();go('mycls')});return{html:scBox()}});
+function scMine(){const pre=ST.scPending||'';delete ST.scPending;save();
+ scPut(`<div class="sc-card"><h2>➕ انضم لصف</h2><p class="sc-dim">اطلب الكود من مدرّسك (6 حروف).</p>
+ <div class="sc-row2"><input id="jC" class="sc-in sc-mono" dir="ltr" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="كود الصف" value="${esc(pre)}"><input id="jN" class="sc-in" maxlength="60" placeholder="اسمك الثلاثي" value="${esc(ST.scName||ST.name||'')}"></div>
+ <div id="jPeek"></div><div class="row" style="gap:.4rem;margin-top:.6rem"><button class="btn pri" id="jGo">انضم</button></div>
+ <p class="sc-dim" style="margin:.5rem 0 0">المدرّس يشوف اسمك ونتائج اختبارات الصف بس — تقدّمك بالكتاب يبقى على جهازك.</p></div>
+ <div class="dsec"><h2>📚 صفوفي (${ST.sch.length})</h2></div>
+ ${ST.sch.length?`<div class="sc-list">${ST.sch.map(m=>`<button class="hubrow" data-go="mycls-c-${m.class}"><span class="ic">🏫</span><span><b>${esc(m.cname)}</b><small>المدرّس: ${esc(m.teacher)} · باسم ${esc(m.name)}</small></span><span class="ch">‹</span></button>`).join('')}</div>`:'<div class="empty">ما انضميت لأي صف بعد.</div>'}`);
+ const peek=async()=>{const c=$('#jC').value.trim().toUpperCase();if(c.length!==6){$('#jPeek').innerHTML='';return}try{const r=await rpc('sc_s_peek',{p_class_code:c});$('#jPeek').innerHTML=`<div class="sc-peek">✓ صف <b>${esc(r.name)}</b> — المدرّس ${esc(r.teacher)}</div>`}catch(e){$('#jPeek').innerHTML=`<div class="sc-peek bad">${esc(e.message)}</div>`}};
+ $('#jC').oninput=()=>{$('#jC').value=$('#jC').value.toUpperCase().replace(/[^A-Z0-9]/g,'');peek()};if(pre)peek();
+ $('#jGo').onclick=async()=>{const c=$('#jC').value.trim().toUpperCase(),n=$('#jN').value.trim().replace(/\s+/g,' ');if(c.length<4){toast('اكتب كود الصف');return}if(n.length<2){toast('اكتب اسمك');return}
+  const b=$('#jGo');scBusy(b,true);try{const r=await rpc('sc_s_join',{p_class_code:c,p_name:n});ST.scName=n;ST.sch=ST.sch.filter(x=>x.class!==r.class);ST.sch.unshift({token:r.token,member:r.member,class:r.class,cname:r.cname,teacher:r.teacher,name:n});save();
+   window.confetti?confetti('انضميت لصف '+r.cname+' 🎉'):toast('انضميت 🎉');go('mycls-c-'+r.class)}catch(e){toast(e.message);scBusy(b,false)}}}
+const scMem=cid=>ST.sch.find(m=>m.class===cid);
+route('mycls-c-([0-9a-f-]{36})',id=>{after(()=>scSClass(id));return{html:scBox(),crumbs:[['mycls','صفّي'],['mycls-c-'+id,'الصف']]}});
+async function scSClass(id){const M=scMem(id);if(!M){go('mycls');return}
+ let D;try{D=await rpc('sc_s_class',{p_token:M.token})}catch(e){if(/انفصلت/.test(e.message)){ST.sch=ST.sch.filter(x=>x.class!==id);save()}scFail(e);return}
+ const T=D.tasks||[];const tests=T.filter(k=>k.kind==='test'),chs=T.filter(k=>k.kind==='challenge');
+ const card=k=>{const mine=k.mine||{};const did=+mine.tries>0;const pc=did?scPct(mine.best,mine.total):0;
+  const btn=!k.open?'<span class="sc-dim">🔒 مسدود</span>':k.kind==='test'?(did?`<span class="sc-done">✓ ${pc}%</span>`:`<button class="btn pri" data-go="mycls-t-${id}-${k.id}">ابدأ</button>`):`<button class="btn pri sc-ch" data-go="mycls-t-${id}-${k.id}">${did?'العب مرة ثانية':'ابدأ التحدي'}</button>`;
+  const top=(k.top||[]).slice().sort((a,b)=>b.score-a.score||a.secs-b.secs);
+  return`<div class="sc-card sc-tk"><div class="sc-tkh"><span class="sc-ic">${k.kind==='test'?'📝':'⚡'}</span><div style="min-width:0"><b>${esc(k.title)}</b><small class="sc-dim">${k.n} سؤال${+k.time?' · ⏱️ '+k.time+' دقيقة':''}${did&&k.kind==='challenge'?' · أفضل نتيجتك '+mine.best+'/'+mine.total+' ('+mine.tries+' محاولة)':''}</small></div>${btn}</div>
+  ${k.kind==='challenge'&&top.length?`<div class="sc-lead">${top.map((t,i)=>`<div class="${t.name===M.name?'me':''}"><span>${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(t.name)}</b><bdi dir="ltr">${t.score}/${t.total}</bdi><small>${scTime(t.secs)}</small></div>`).join('')}</div>`:''}</div>`};
+ scPut(`<div class="eyebrow">المدرّس: ${esc(D.class.teacher)}</div><h1 class="sc-h1">🏫 ${esc(D.class.name)}</h1>
+ <div class="dsec"><h2>📝 الاختبارات (${tests.length})</h2></div>${tests.length?tests.map(card).join(''):'<div class="empty">ماكو اختبارات هسه.</div>'}
+ <div class="dsec"><h2>⚡ التحديات (${chs.length})</h2></div>${chs.length?chs.map(card).join(''):'<div class="empty">ماكو تحديات هسه.</div>'}
+ <div class="row" style="gap:.4rem;margin-top:1rem"><button class="btn" onclick="render()">🔄 حدّث</button><button class="btn sc-del" id="lvC">اطلع من الصف</button></div>`);
+ $('#lvC').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ تنمسح نتائجك بالصف';return}try{await rpc('sc_s_leave',{p_token:M.token})}catch(err){}ST.sch=ST.sch.filter(x=>x.class!==id);save();toast('طلعت من الصف');go('mycls')}}
+
+/* ---------------- student: take a test / challenge ---------------- */
+let SCRUN=null;
+route('mycls-t-([0-9a-f-]{36})-([0-9a-f-]{36})',(cid,tid)=>{after(()=>scTake(cid,tid));return{html:scBox(),crumbs:[['mycls','صفّي'],['mycls-c-'+cid,'الصف']]}});
+async function scTake(cid,tid){const M=scMem(cid);if(!M){go('mycls');return}
+ let K;try{K=await rpc('sc_s_task',{p_token:M.token,p_task:tid})}catch(e){scFail(e);return}
+ const qs=K.qs||[],ans=qs.map(()=>null),t0=Date.now(),lim=(+K.time||0)*60;const run=SCRUN={id:tid,sent:false};
+ scPut(`<div class="eyebrow">${K.kind==='test'?'📝 اختبار — عندك محاولة وحدة':'⚡ تحدي — جاوب بسرعة وبدقة'}</div><h1 class="sc-h1">${esc(K.title)}</h1>
+ <div class="sc-sticky"><span id="scProg">0/${qs.length} مجاوب</span>${lim?'<span id="scTim" class="sc-tim">⏱️ '+scTime(lim)+'</span>':'<span id="scTim" class="sc-tim">⏱️ 0:00</span>'}</div>
+ <div class="sc-qs">${qs.map((q,i)=>`<div class="sc-q" id="q${i}"><div class="sc-qt"><span class="sc-n">${i+1}</span><b>${esc(q.q)}</b></div><div class="sc-os">${(q.o||[]).map((o,j)=>`<button class="sc-o" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="sc-bar"><button class="btn pri" id="scSend">✅ سلّم الأجوبة</button></div>`);
+ $$('.sc-o').forEach(b=>b.onclick=()=>{if(run.sent)return;const i=+b.dataset.q;ans[i]=+b.dataset.o;$$(`.sc-o[data-q="${i}"]`).forEach(x=>x.classList.toggle('on',x===b));$('#scProg').textContent=ans.filter(a=>a!==null).length+'/'+qs.length+' مجاوب';window.SFX&&SFX.tap&&SFX.tap()});
+ const tick=()=>{if(SCRUN!==run||run.sent||!$('#scTim')){clearInterval(run.iv);return}const el=(Date.now()-t0)/1000;if(lim){const left=lim-el;$('#scTim').textContent='⏱️ '+scTime(left);$('#scTim').classList.toggle('low',left<60);if(left<=0){toast('⏱️ خلص الوقت — انسلّمت أجوبتك');send(true)}}else $('#scTim').textContent='⏱️ '+scTime(el)};
+ run.iv=setInterval(tick,500);
+ const send=async auto=>{if(run.sent)return;const miss=ans.filter(a=>a===null).length;const b=$('#scSend');
+  if(!auto&&miss&&!b.dataset.sure){b.dataset.sure=1;b.textContent='باقي '+miss+' بلا جواب — اضغط مرة ثانية للتسليم';return}
+  run.sent=true;clearInterval(run.iv);scBusy(b,true);const secs=Math.round((Date.now()-t0)/1000);
+  let R;try{R=await rpc('sc_s_submit',{p_token:M.token,p_task:tid,p_answers:ans,p_secs:secs})}catch(e){run.sent=false;scBusy(b,false);toast(e.message);return}
+  const pc=scPct(R.score,R.total);if(pc>=80){window.confetti?confetti('🎉 '+pc+'%'):toast('🎉 '+pc+'%');window.SFX&&SFX.win&&SFX.win()}
+  scPut(`<div class="eyebrow">انسلّمت ✓ · المدرّس يشوف نتيجتك</div><h1 class="sc-h1">${esc(K.title)}</h1>
+  <div class="sc-stats"><div><b><bdi dir="ltr">${R.score}/${R.total}</bdi></b><small>درجتك</small></div><div><b class="${pc>=50?'sc-ok':'sc-bad'}">${pc}%</b><small>النسبة</small></div><div><b>${scTime(secs)}</b><small>الوقت</small></div></div>
+  <div class="dsec"><h2>📋 المراجعة</h2></div><div class="sc-qs">${qs.map((q,i)=>{const k=R.key[i]||{};const ok=ans[i]===k.a;return`<div class="sc-q ${ok?'good':'badq'}"><div class="sc-qt"><span class="sc-n">${ok?'✓':'✗'}</span><b>${esc(q.q)}</b></div>
+   <div class="sc-os">${(q.o||[]).map((o,j)=>`<div class="sc-o ${j===k.a?'right':''} ${j===ans[i]&&!ok?'wrong':''}">${esc(o)}</div>`).join('')}</div>${k.why||k.p?`<small class="sc-dim">${k.why?esc(k.why):''}${k.p?' '+pg(k.p):''}</small>`:''}</div>`}).join('')}</div>
+  <div class="sc-bar">${K.kind==='challenge'?`<button class="btn pri sc-ch" data-go="mycls-t-${cid}-${tid}" id="scAgain">⚡ مرة ثانية</button>`:''}<button class="btn" data-go="mycls-c-${cid}">رجوع للصف</button></div>`);
+  const a=$('#scAgain');if(a)a.onclick=e=>{e.preventDefault();e.stopPropagation();render()};window.scrollTo(0,0)};
+ $('#scSend').onclick=()=>send(false)}
+
+/* ---------------- entry points ---------------- */
+(function(){const _t=window.tabOf||tabOf;window.tabOf=tabOf=function(r){r=r||'home';if(/^sch/.test(r))return'tab-teach';if(/^(mycls|cj-)/.test(r))return'home';return _t(r)}})();
+if(typeof MQUICK!=='undefined'){MQUICK.splice(0,0,['mycls','🏫','صفّي'],['sch','🔐','لوحة المدرسة'])}
+document.addEventListener('view',e=>{const r=e.detail;const v=$('.view');if(!v)return;
+ if(r==='tab-teach'&&!$('#scTeachBan')){const d=document.createElement('section');d.id='scTeachBan';d.className='sc-ban';const s=tSess();d.innerHTML=`<span class="sc-bi">🏫</span><div style="min-width:0"><b>لوحة المدرسة</b><small>${s?'هلا '+esc(s.name)+' — صفوفك، اختباراتك، والنتائج':'دخول المدرّس بالكود: صفوف، اختبارات، تحديات، ونتائج الطلاب'}</small></div><button class="btn pri" data-go="sch">${s?'افتح':'دخول'}</button>`;v.prepend(d)}
+ if(r==='home'&&!$('#scHomeBan')){const d=document.createElement('section');d.id='scHomeBan';d.className='sc-ban';const n=ST.sch.length;d.innerHTML=`<span class="sc-bi">🏫</span><div style="min-width:0"><b>${n?'صفّي':'انضم لصفّك'}</b><small>${n?esc(ST.sch[0].cname)+(n>1?' و'+(n-1)+' غيره':'')+' — اختبارات وتحديات المدرّس':'عندك كود من المدرّس؟ اكتبه وادخل اختبارات وتحديات الصف'}</small></div><button class="btn pri" data-go="${n?'mycls-c-'+ST.sch[0].class:'mycls'}">${n?'افتح':'انضم'}</button>`;v.prepend(d)}});
+(function(){const prev=window.applyAnyCode;window.applyAnyCode=s=>{const c=String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+ if(/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){tSet(null);go('sch');setTimeout(()=>{const i=$('#scCode');if(i)i.value=c},400);return true}
+ if(/^[A-Z0-9]{6}$/.test(c)){ST.scPending=c;save();go('mycls');return true}
+ return prev?prev(s):false}})();
+CHANGES.unshift({v:18,d:'2026-11-26',t:'لوحة المدرسة والصفوف',l:['🏫 لوحة المدرسة: المدرّس يدخل بكود خاص','📚 ينشئ صفوف، وكل صف إله كود من 6 حروف ورابط و QR','📝 اختبارات (محاولة وحدة) و ⚡ تحديات (محاولات مفتوحة ولوحة صدارة)','🎲 الأسئلة تنسحب من بنك الكتاب أو يكتبها المدرّس بنفسه','🎓 الطالب يختار «صفّي» ← يكتب الكود واسمه وينضم','🏅 المدرّس يشوف النتائج، الأوقات، وأصعب الأسئلة على الصف','🔒 التصحيح بالسيرفر والأجوبة ما توصل للطالب قبل التسليم']});
+</script>
 <script>
 'use strict';
 $('#logoTop').innerHTML=logo(28,'t');
